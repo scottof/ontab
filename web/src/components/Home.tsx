@@ -32,6 +32,9 @@ export function Home() {
             <a className="btn" href="#/create">
               Start your own
             </a>
+            <a className="btn" href="#/demo">
+              ▶ Watch the demo
+            </a>
           </div>
         </div>
         <Receipt />

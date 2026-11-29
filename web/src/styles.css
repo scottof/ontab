@@ -566,6 +566,20 @@ p {
   border-color: var(--stamp) !important;
 }
 
+.demo {
+  max-width: 960px;
+  margin: 0 auto 56px;
+}
+.demo-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  margin: 20px 0;
+  background: #000;
+  overflow: hidden;
+}
+
 .footer {
   display: flex;
   gap: 20px;

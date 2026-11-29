@@ -3,16 +3,18 @@ import { config, webUrl } from "./config";
 import { gnot, shortAddr } from "./format";
 import { ClubPage } from "./components/ClubPage";
 import { CreatePage } from "./components/CreatePage";
+import { DemoPage } from "./components/DemoPage";
 import { Home } from "./components/Home";
 import { MyTabs } from "./components/MyTabs";
 import { useWallet } from "./wallet-context";
 
-type Route = { page: "home" } | { page: "me" } | { page: "create" } | { page: "club"; slug: string };
+type Route = { page: "home" } | { page: "me" } | { page: "create" } | { page: "demo" } | { page: "club"; slug: string };
 
 function parseRoute(hash: string): Route {
   const h = hash.replace(/^#/, "");
   if (h === "/me") return { page: "me" };
   if (h === "/create") return { page: "create" };
+  if (h === "/demo") return { page: "demo" };
   const m = h.match(/^\/c\/([^/]+)$/);
   if (m) return { page: "club", slug: decodeURIComponent(m[1]) };
   return { page: "home" };
@@ -36,6 +38,7 @@ export function App() {
         {route.page === "home" && <Home />}
         {route.page === "me" && <MyTabs />}
         {route.page === "create" && <CreatePage />}
+        {route.page === "demo" && <DemoPage />}
         {route.page === "club" && <ClubPage key={route.slug} slug={route.slug} />}
       </main>
       <footer className="footer">
@@ -67,6 +70,7 @@ function Header() {
         OnTab
       </a>
       <nav className="nav">
+        <a href="#/demo">Demo</a>
         <a href="#/me">My tabs</a>
         <a href="#/create">For creators</a>
         <span className="net" title={config.rpcUrl}>
