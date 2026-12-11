@@ -5,6 +5,10 @@
 // subscription can post on it. The membership check is a single call into
 // the OnTab realm, which is the point of the demo: any realm can gate actions
 // on a subscription without handling payments itself.
+//
+// On chains that park new packages, deploy this realm only after OnTab is
+// live: it imports OnTab, and a package waiting on a parked import can be
+// left parked.
 package backstage
 
 import (
