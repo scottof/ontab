@@ -9,8 +9,8 @@ export function DemoPage() {
       <p className="eyebrow">Demo · 1:21</p>
       <h1>OnTab in action</h1>
       <p className="lede">
-        Creator clubs, prepaid memberships, and a real renewal on the Onyx testnet: 1 GNOT forwarded to the creator, 30
-        days added to the member's expiry.
+        Creator clubs, prepaid memberships, and a real renewal: 1 GNOT forwarded to the creator, 30 days added to the
+        member's expiry. Recorded on the Onyx testnet before the mainnet launch; the same realms now run on mainnet.
       </p>
       <video className="demo-video card" src={VIDEO} poster="./ontab-demo-poster.jpg" controls playsInline preload="metadata">
         Your browser can't play this video. <a href={VIDEO}>Download it</a>.

@@ -43,7 +43,7 @@ export function App() {
       </main>
       <footer className="footer">
         <span>
-          OnTab · <code>{config.chainId}</code> testnet
+          OnTab · <code>{config.chainId}</code>
         </span>
         <a href={webUrl(config.ontabPath)} target="_blank" rel="noreferrer">
           OnTab realm ↗

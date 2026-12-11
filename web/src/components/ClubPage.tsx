@@ -195,11 +195,16 @@ export function ClubPage({ slug }: { slug: string }) {
           {error && <p className="error">{error}</p>}
           {account && account.ugnot < total && !isCreator && (
             <p className="muted small">
-              Low on testnet GNOT?{" "}
-              <a href={config.faucetUrl} target="_blank" rel="noreferrer">
-                Use the faucet
-              </a>
-              .
+              Not enough GNOT in this wallet for {gnot(total)} plus gas.
+              {config.faucetUrl && (
+                <>
+                  {" "}
+                  <a href={config.faucetUrl} target="_blank" rel="noreferrer">
+                    Get testnet GNOT from the faucet
+                  </a>
+                  .
+                </>
+              )}
             </p>
           )}
           <p className="muted small">

@@ -2,13 +2,16 @@
 
 **Subscriptions on gno.land.** OnTab is an on-chain subscription protocol: merchants publish plans, subscribers prepay in GNOT, and any realm can check whether an address is a member with a single call. **Backstage**, a creator-membership demo, shows it in action: only active subscribers can post on a creator's wall.
 
+| | Mainnet (`gnoland-1`) | Testnet (Onyx, `onyx-1`) |
+|---|---|---|
+| Protocol realm | [`gno.land/r/nym-scottof001/ontab/v0`](https://gno.land/r/nym-scottof001/ontab/v0) | [same path on Onyx](https://onyx.testnets.gno.land/r/nym-scottof001/ontab/v0) |
+| Demo realm | [`gno.land/r/nym-scottof001/backstage/v1`](https://gno.land/r/nym-scottof001/backstage/v1) | [same path on Onyx](https://onyx.testnets.gno.land/r/nym-scottof001/backstage/v1) |
+| RPC | `https://rpc.gno.land:443` | `https://rpc.onyx.testnets.gno.land:443` |
+
 | | |
 |---|---|
-| Protocol realm (testnet) | [`gno.land/r/nym-scottof001/ontab/v0`](https://onyx.testnets.gno.land/r/nym-scottof001/ontab/v0) |
-| Demo realm | [`gno.land/r/nym-scottof001/backstage/v1`](https://onyx.testnets.gno.land/r/nym-scottof001/backstage/v1) |
-| Web app | https://scottof.github.io/ontab/ |
-| Demo club | [The Tavern Bard](https://onyx.testnets.gno.land/r/nym-scottof001/backstage/v1:the-bard), plan [#1](https://onyx.testnets.gno.land/r/nym-scottof001/ontab/v0:plan/1): 1 GNOT / 30 days |
-| Network | Gno.land Onyx testnet, chain id `onyx-1`, RPC `https://rpc.onyx.testnets.gno.land:443` |
+| Web app (mainnet) | https://scottof.github.io/ontab/ |
+| Demo club (Onyx) | [The Tavern Bard](https://onyx.testnets.gno.land/r/nym-scottof001/backstage/v1:the-bard), plan [#1](https://onyx.testnets.gno.land/r/nym-scottof001/ontab/v0:plan/1): 1 GNOT / 30 days |
 | Wallet | [Adena](https://adena.app) |
 
 > Built for the Gnome Tavern hackathon. OnTab is an independent project, not affiliated with or endorsed by Gno.land.
@@ -58,14 +61,14 @@ Creators open a club tied to one of their OnTab plans (only the plan's merchant 
 
 ### Web app
 
-[scottof.github.io/ontab](https://scottof.github.io/ontab/): browse clubs, connect Adena (the app switches it to `onyx-1`), subscribe for 1, 3, 6 or 12 periods, post on the wall, and see all your subscriptions with countdowns under **My tabs**. **For creators** sets up a plan and a club in two transactions. Testnet GNOT comes from the [faucet](https://faucet.gno.land).
+[scottof.github.io/ontab](https://scottof.github.io/ontab/): browse clubs, connect Adena (the app switches it to mainnet, `gnoland-1`), subscribe for 1, 3, 6 or 12 periods, post on the wall, and see all your subscriptions with countdowns under **My tabs**. **For creators** sets up a plan and a club in two transactions.
 
 ### gnoweb
 
-- [OnTab home](https://onyx.testnets.gno.land/r/nym-scottof001/ontab/v0): all plans, plus a form to create one.
+- [OnTab home](https://gno.land/r/nym-scottof001/ontab/v0): all plans, plus a form to create one.
 - `…/ontab/v0:plan/<id>`: price, subscribers, the exact `gnokey` command to subscribe, and the integration snippet.
 - `…/ontab/v0:user/<address>`: every subscription of an address.
-- [Backstage](https://onyx.testnets.gno.land/r/nym-scottof001/backstage/v1) and `…/backstage/v1:<club>`: clubs, walls and a members-only post form.
+- [Backstage](https://gno.land/r/nym-scottof001/backstage/v1) and `…/backstage/v1:<club>`: clubs, walls and a members-only post form.
 
 ### gnokey
 
@@ -73,11 +76,11 @@ Creators open a club tied to one of their OnTab plans (only the plan's merchant 
 # Subscribe to plan 1 for one period (1 GNOT)
 gnokey maketx call -pkgpath gno.land/r/nym-scottof001/ontab/v0 -func Subscribe \
   -args 1 -args 1 -send 1000000ugnot \
-  -gas-fee 100000ugnot -gas-wanted 30000000 -broadcast -chainid onyx-1 \
-  -remote https://rpc.onyx.testnets.gno.land:443 YOURKEY
+  -gas-fee 100000ugnot -gas-wanted 30000000 -broadcast -chainid gnoland-1 \
+  -remote https://rpc.gno.land:443 YOURKEY
 
 # Check membership
-gnokey query vm/qeval -remote https://rpc.onyx.testnets.gno.land:443 \
+gnokey query vm/qeval -remote https://rpc.gno.land:443 \
   -data 'gno.land/r/nym-scottof001/ontab/v0.IsActive(1, "g1...")'
 ```
 
@@ -107,7 +110,16 @@ gnokey query vm/qeval -remote https://rpc.onyx.testnets.gno.land:443 \
 
 Read functions return plain structs for `vm/qeval_json`. The web app reads the chain this way directly, with no SDK and no backend.
 
-## Deployment proof (Onyx, `v1.8.0-rc.1`)
+## Mainnet deployment (`gnoland-1`, `v1.8.1`)
+
+| Step | Tx hash |
+|---|---|
+| Submit `r/…/ontab/v0` | `thp85KXYhLX8BG68Iw6Cro+Kug6o8zFB5iiL1kjcIWs=` |
+| Submit `r/…/backstage/v1` | `7fwldRv7NIwZ5ldHCVbdxLWeavHvip58RCGeXyXroWc=` |
+
+Mainnet parks new packages until an approver enables them; Backstage is enabled after OnTab, which it imports. Test files are not deployed.
+
+## Testnet deployment proof (Onyx, `v1.8.0-rc.1`)
 
 | Step | Tx hash |
 |---|---|
@@ -124,15 +136,15 @@ Read functions return plain structs for `vm/qeval_json`. The web app reads the c
 gno/r/ontab/       subscription protocol realm (+ tests)
 gno/r/backstage/   creator-membership demo realm built on OnTab (+ tests)
 web/               Vite + React app: Adena wallet, clubs, My tabs, creator setup (+ tests)
-scripts/deploy.sh  deploys both realms and waits until they are live
+scripts/deploy.sh  deploys both realms (mainnet by default, tests excluded)
 ```
 
 ## Development
 
-You need Go, Node 20+, and `gno`/`gnokey`/`gnodev` built from the release the target chain runs (Onyx: `v1.8.0-rc.1`):
+You need Go, Node 20+, and `gno`/`gnokey`/`gnodev` built from the release the target chain runs (mainnet: `v1.8.1`, Onyx: `v1.8.0-rc.1`):
 
 ```bash
-git clone --depth 1 --branch v1.8.0-rc.1 https://github.com/gnolang/gno.git
+git clone --depth 1 --branch v1.8.1 https://github.com/gnolang/gno.git
 cd gno && go install ./gnovm/cmd/gno ./gno.land/cmd/gnokey && (cd contribs/gnodev && go install .)
 ```
 
