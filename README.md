@@ -11,6 +11,7 @@
 | | |
 |---|---|
 | Web app (mainnet) | https://scottof.github.io/ontab/ |
+| Demo club (mainnet) | [The Tavern Bard](https://gno.land/r/nym-scottof001/backstage/v1:the-bard), plan [#1](https://gno.land/r/nym-scottof001/ontab/v0:plan/1): 0.1 GNOT / 30 days |
 | Demo club (Onyx) | [The Tavern Bard](https://onyx.testnets.gno.land/r/nym-scottof001/backstage/v1:the-bard), plan [#1](https://onyx.testnets.gno.land/r/nym-scottof001/ontab/v0:plan/1): 1 GNOT / 30 days |
 | Wallet | [Adena](https://adena.app) |
 
@@ -66,16 +67,16 @@ Creators open a club tied to one of their OnTab plans (only the plan's merchant 
 ### gnoweb
 
 - [OnTab home](https://gno.land/r/nym-scottof001/ontab/v0): all plans, plus a form to create one.
-- `…/ontab/v0:plan/<id>`: price, subscribers, the exact `gnokey` command to subscribe, and the integration snippet.
+- `…/ontab/v0:plan/<id>`: price, subscribers, a `gnokey` command to subscribe, and the integration snippet. The deployed realm prints Onyx network flags in that command; on mainnet use `-chainid gnoland-1 -remote https://rpc.gno.land:443` as below.
 - `…/ontab/v0:user/<address>`: every subscription of an address.
 - [Backstage](https://gno.land/r/nym-scottof001/backstage/v1) and `…/backstage/v1:<club>`: clubs, walls and a members-only post form.
 
 ### gnokey
 
 ```bash
-# Subscribe to plan 1 for one period (1 GNOT)
+# Subscribe to plan 1 for one period (0.1 GNOT)
 gnokey maketx call -pkgpath gno.land/r/nym-scottof001/ontab/v0 -func Subscribe \
-  -args 1 -args 1 -send 1000000ugnot \
+  -args 1 -args 1 -send 100000ugnot \
   -gas-fee 100000ugnot -gas-wanted 30000000 -broadcast -chainid gnoland-1 \
   -remote https://rpc.gno.land:443 YOURKEY
 
@@ -112,10 +113,17 @@ Read functions return plain structs for `vm/qeval_json`. The web app reads the c
 
 ## Mainnet deployment (`gnoland-1`, `v1.8.1`)
 
-| Step | Tx hash |
-|---|---|
-| Submit `r/…/ontab/v0` | `thp85KXYhLX8BG68Iw6Cro+Kug6o8zFB5iiL1kjcIWs=` |
-| Submit `r/…/backstage/v1` | `7fwldRv7NIwZ5ldHCVbdxLWeavHvip58RCGeXyXroWc=` |
+Both realms are **live** on mainnet. The deployed code matches commit `cb86136`; later commits only touch comments and docs.
+
+| Step | Height | Tx hash |
+|---|---|---|
+| Submit `r/…/ontab/v0` | 2212485 | `thp85KXYhLX8BG68Iw6Cro+Kug6o8zFB5iiL1kjcIWs=` |
+| Submit `r/…/backstage/v1` | 2212540 | `7fwldRv7NIwZ5ldHCVbdxLWeavHvip58RCGeXyXroWc=` |
+| `CreatePlan("Bard Supporter", 0.1 GNOT, 30 days)` → plan 1 | 2332765 | `sWD9H0pxYcyWVpw8ExseCpzZwgzadNz0KeQkajmz2a0=` |
+| `CreateClub("the-bard", …, plan 1)` | | `c8YSiNCCyx4qvtbdUe3J0grKz1fIQ6ai8FohRKogcRU=` |
+| Creator welcome `Post` | | `RPGN7DVhopCLMQkf7+h5GlnLZEZdt6GfM5K7MezPpow=` |
+| Member `Subscribe(1, 1)` with 0.1 GNOT (paid straight to the creator) | | `VtvGIpbNBAGSPY+dZIYynMJ70gqMkTfp9qXLuRAyJX8=` |
+| Member `Post` on the wall | | `nUM+upk8nKjctjwJs+6RtYl/JNxEIm0jPH+VYMZdbQk=` |
 
 Mainnet parks new packages until an approver enables them; Backstage is enabled after OnTab, which it imports. Test files are not deployed.
 
