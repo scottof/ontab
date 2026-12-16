@@ -112,7 +112,7 @@ function Receipt() {
   return (
     <div className="receipt" aria-hidden="true">
       <p className="receipt-head">THE TAVERN</p>
-      <p className="receipt-sub">tab #0001 · onyx-1</p>
+      <p className="receipt-sub">tab #0001 · {config.chainId}</p>
       <hr />
       <div className="receipt-row">
         <span>Bard Supporter × 3</span>
